@@ -1,0 +1,30 @@
+{
+    "filetype": "generate_conversations",
+    "num_conversations": 16,
+    "text_files": ["pg1184.txt"],
+    "print_stats": true,
+    "prompt_input": {
+        "num_turns": {
+            "distribution": "constant",
+            "value": 10
+        },
+        "common_prefix_num_tokens": {
+            "distribution": "constant",
+            "value": 20000
+        },
+        "prefix_num_tokens": {
+            "distribution": "constant",
+            "value": 11000
+        },
+        "num_tokens": {
+            "distribution": "constant",
+            "value": 8000
+        }
+    },
+    "prompt_output": {
+        "num_tokens": {
+            "distribution": "constant",
+            "value": 500
+        }
+    }
+}
