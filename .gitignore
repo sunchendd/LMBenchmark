@@ -1,4 +1,5 @@
 # Python
+--device=/dev/davinci12 \
 __pycache__/
 *.py[cod]
 *$py.class
@@ -41,7 +42,6 @@ ENV/
 
 # Benchmark results
 *.csv
-*.txt
 results/
 !requirements.txt
 
