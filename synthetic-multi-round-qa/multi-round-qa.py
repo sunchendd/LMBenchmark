@@ -8,6 +8,7 @@ from typing import Optional, List, Dict
 import random
 import os
 
+import httpx
 import openai
 import pandas as pd
 
@@ -121,15 +122,19 @@ class Response:
 
 class RequestExecutor:
 
-    def __init__(self, base_url: str, model: str):
+    def __init__(self, base_url: str, model: str, request_timeout: Optional[float] = None):
         # Ensure base_url ends with /v1
         if not base_url.endswith('/v1'):
             base_url = base_url.rstrip('/') + '/v1'
+
+        timeout = None if request_timeout in (None, 0) else request_timeout
+        self.http_client = httpx.AsyncClient(timeout=timeout)
         
         # For vLLM server, we don't need an API key, but the client requires one
         self.client = openai.AsyncOpenAI(
             api_key="EMPTY",  # Dummy API key for vLLM server
-            base_url=base_url
+            base_url=base_url,
+            http_client=self.http_client,
         )
         self.model = model
         logging.info(f"Initialized OpenAI client with base_url={base_url} and model={model}")
@@ -722,6 +727,12 @@ def parse_arguments() -> WorkloadConfig:
         help="The time between two summary loggings in seconds",
     )
     parser.add_argument(
+        "--request-timeout",
+        type=float,
+        default=None,
+        help="Per-request client timeout in seconds. Use 0 to disable timeout.",
+    )
+    parser.add_argument(
         "--sharegpt", action="store_true", help="Whether to use ShareGPT dataset"
     )
     parser.add_argument(
@@ -762,7 +773,9 @@ def main():
     step_interval = 0.1
 
     executor = RequestExecutor(
-        base_url=args.base_url, model=args.model
+        base_url=args.base_url,
+        model=args.model,
+        request_timeout=args.request_timeout,
     )
 
     warmup_engine(executor)
