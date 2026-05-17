@@ -1,0 +1,8 @@
+chunk_size: 256
+pre_caching_hash_algorithm: sha256_cbor
+
+local_cpu: false
+max_local_cpu_size: 10       # GiB – transfer buffer only, NOT a hot-cache tier
+
+local_disk: /tmp/lmcache-data
+max_local_disk_size: 100     # GiB – adjust to available disk capacity
